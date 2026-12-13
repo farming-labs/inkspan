@@ -2,7 +2,7 @@
 
 **Index Markdown sections, MDX components, and fenced code with exact source ranges.**
 
-Inkspan is a synchronous ESM library with a Rust WebAssembly engine for Node and a bundled JavaScript parser for browsers and edge runtimes. The package has zero runtime npm dependencies. It reads authored source. Rendering MDX and executing its JavaScript are outside its scope.
+Inkspan is a synchronous ESM library with a Rust WebAssembly engine for Node and a JavaScript parser for browsers and edge runtimes. The JavaScript parser is unified with remark-parse, remark-gfm, and remark-mdx, the package's only runtime npm dependencies, so an app that already uses remark ships one copy. It reads authored source. Rendering MDX and executing its JavaScript are outside its scope.
 
 ## Install
 
@@ -73,7 +73,7 @@ Initialization is asynchronous; `parseMarkdownSections`, `parseMarkdownOutline`,
 
 The opt-in needs WebAssembly and browser APIs including [`DecompressionStream`](https://developer.mozilla.org/en-US/docs/Web/API/DecompressionStream). A site's Content Security Policy must permit Wasm compilation. Initialization failures reject with `InkspanError`, code `ERR_INKSPAN_WASM_INIT`, and the original error in `cause`; they never silently select JavaScript. After fixing an engine initialization failure, call `createInkspan()` again. Reload the page after CSP changes or a failed module download cached by the browser. To explicitly choose JavaScript, omit the flag or set it to `false`. Invalid factory options reject with `ERR_INKSPAN_OPTIONS`.
 
-Complex MDX and readable text still use the bundled JavaScript parser, preserving syntax diagnostics and `MarkdownSyntaxError` identity. Wasm is intended for repeated structural work, not an unconditional speed improvement. Edge runtimes retain their current JavaScript default; this opt-in is not an edge deployment compatibility claim. [Design and verification](./docs/browser-wasm.md).
+Complex MDX and readable text still use the JavaScript parser, preserving syntax diagnostics and `MarkdownSyntaxError` identity. Wasm is intended for repeated structural work, not an unconditional speed improvement. Edge runtimes retain their current JavaScript default; this opt-in is not an edge deployment compatibility claim. [Design and verification](./docs/browser-wasm.md).
 
 ## Performance and development
 
@@ -83,6 +83,6 @@ Node uses Rust for eligible outlines, components, and fences. Complex syntax and
 
 Run a cold-process comparison on your own corpus with `node benchmark/corpus.mjs ./content sections` or `node benchmark/corpus.mjs ./content components`. Both run nine samples after a warmup, alternate order, compare the full output, and report median, p95, and an independent baseline control. The output reports syntax errors for locally extended dialects.
 
-Run `pnpm install --frozen-lockfile` and `pnpm test` for the Node and portable test suites. Run `node benchmark/check-parity.mjs` for differential fixtures. Pass a CommonMark specification JSON file for the extended suite. Use `pnpm build:reference` to rebuild the bundled parser. To rebuild Wasm, install Rust 1.99.1 with the `wasm32-unknown-unknown` target and `wasm-bindgen-cli` 0.2.128, then run `pnpm build:wasm`.
+Run `pnpm install --frozen-lockfile` and `pnpm test` for the Node and portable test suites. Run `node benchmark/check-parity.mjs` for differential fixtures. Pass a CommonMark specification JSON file for the extended suite. To rebuild Wasm, install Rust 1.99.1 with the `wasm32-unknown-unknown` target and `wasm-bindgen-cli` 0.2.128, then run `pnpm build:wasm`.
 
 Maintainers can follow the [npm publishing guide](docs/publishing.md) to configure trusted publishing and release a tested tarball.

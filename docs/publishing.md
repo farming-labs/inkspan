@@ -23,4 +23,4 @@ A failed publish can be retried from its Actions run after correcting the cause.
 
 ## Verify the workflow
 
-Lint both workflows, exercise the tarball offline, and rehearse the publish command with `npm publish --dry-run`. Check beta and stable routing and rejection of a mismatched tag. A live registry publish verifies OIDC and provenance on release day.
+Lint both workflows, install the tarball in a fresh consumer, and rehearse the publish command with `npm publish --dry-run`. Check beta and stable routing and rejection of a mismatched tag. A live registry publish verifies OIDC and provenance on release day.

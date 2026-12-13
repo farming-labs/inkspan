@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Import unified, remark-parse, remark-gfm, and remark-mdx as dependencies instead of bundling a private copy of them, so an app that already uses remark loads one copy instead of two.
+
 ## 0.1.1
 
 - Reduce startup time for the opt-in browser Wasm parser by copying the decoded engine bytes into a preallocated buffer.

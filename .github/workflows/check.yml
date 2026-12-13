@@ -22,6 +22,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: ${{ matrix.node }}
+      - run: npx --yes pnpm@10.9.0 install --frozen-lockfile
       - run: npm test
       - run: node benchmark/check-parity.mjs
       - name: Install and exercise the tarball
@@ -31,7 +32,7 @@ jobs:
           mkdir consumer
           cd consumer
           npm init --yes
-          npm install --offline --ignore-scripts "../$package"
+          npm install --ignore-scripts "../$package"
           node ../scripts/verify-package.mjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: runner.os == 'Linux'
