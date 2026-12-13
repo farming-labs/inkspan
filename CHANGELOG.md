@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.2
 
 - Import unified, remark-parse, remark-gfm, and remark-mdx as dependencies instead of bundling a private copy of them, so an app that already uses remark loads one copy instead of two.
 
