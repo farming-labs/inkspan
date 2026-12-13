@@ -45,15 +45,16 @@
   "scripts": {
     "build:wasm": "node scripts/build.mjs",
     "bench": "node benchmark/corpus.mjs",
-    "test": "node --test && node --conditions=workerd --test",
-    "build:reference": "node scripts/build-reference.mjs"
+    "test": "node --test && node --conditions=workerd --test"
   },
-  "devDependencies": {
-    "esbuild": "0.28.1",
+  "dependencies": {
     "remark-gfm": "^4.0.1",
     "remark-mdx": "^3.1.1",
     "remark-parse": "^11.0.0",
     "unified": "^11.0.5"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.1"
   },
   "engines": {
     "node": ">=20"
