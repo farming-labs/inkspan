@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Report unclosed inline JSX in a Setext heading as `MarkdownSyntaxError` when a bundler or test runner loads remark's development build, as 0.1.1 did. 0.1.2 threw remark's internal assertion there instead.
+
 ## 0.1.2
 
 - Import unified, remark-parse, remark-gfm, and remark-mdx as dependencies instead of bundling a private copy of them, so an app that already uses remark loads one copy instead of two.
