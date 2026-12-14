@@ -1,6 +1,6 @@
 {
   "name": "inkspan",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Fast Markdown sections, MDX component spans and source indexes, powered by Rust.",
   "license": "MIT",
   "repository": {

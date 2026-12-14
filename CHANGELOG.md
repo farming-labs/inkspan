@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.3
 
 - Report unclosed inline JSX in a Setext heading as `MarkdownSyntaxError` when a bundler or test runner loads remark's development build, as 0.1.1 did. 0.1.2 threw remark's internal assertion there instead.
 
