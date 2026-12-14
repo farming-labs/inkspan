@@ -45,7 +45,7 @@
   "scripts": {
     "build:wasm": "node scripts/build.mjs",
     "bench": "node benchmark/corpus.mjs",
-    "test": "node --test && node --conditions=workerd --test"
+    "test": "node --test && node --conditions=workerd --test && node --conditions=development --test"
   },
   "dependencies": {
     "remark-gfm": "^4.0.1",
